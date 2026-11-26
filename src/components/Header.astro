@@ -1,0 +1,48 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-ek.webp";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+// Anchors of the homepage blocks (ux/demo-home.md §6). No cart, login or wishlist (U-R002).
+const nav = [
+  { href: "#catalog", label: "Каталог" },
+  { href: "#custom", label: "Під розмір" },
+  { href: "#production", label: "Виробництво" },
+  { href: "#business", label: "Для бізнесу" },
+  { href: "#delivery", label: "Доставка й оплата" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-rec="U-R003,U-R005">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="Ekloft, на початок сторінки">
+      <Image src={logo} alt="Ekloft" width={40} height={40} loading="eager" />
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul class="site-nav__list" role="list">
+        {nav.map((n) => <li><a class="site-nav__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__phone mono" href={contacts.owner.tel}>{contacts.owner.display}</a>
+      <a class="btn btn--sm site-header__viber" href={contacts.viber}><Icon name="viber" size={18} />Viber</a>
+      <a class="btn btn--sm btn--line site-header__viber" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={18} />Telegram</a>
+      <a class="icon-btn site-header__call" href={contacts.owner.tel}><Icon name="phone" /><span>Подзвонити</span></a>
+      <button class="icon-btn site-header__menu" type="button" aria-expanded="false" aria-controls="mobile-menu" hidden>
+        <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" /><span class="site-header__menu-label">Меню</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="container" aria-label="Меню">
+      <ul class="mobile-menu__list" role="list">
+        {nav.map((n) => <li><a class="mobile-menu__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <div class="mobile-menu__channels">
+        <a class="btn" href={contacts.viber}><Icon name="viber" />Viber</a>
+        <a class="btn btn--line" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" />Telegram</a>
+        <a class="btn btn--line" href={contacts.owner.tel}><Icon name="phone" /><span class="mono">{contacts.owner.display}</span></a>
+      </div>
+    </nav>
+  </div>
+</header>

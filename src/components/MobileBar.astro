@@ -1,0 +1,10 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+// Phone only: appears after the hero (U-I011), three labelled channels.
+---
+<nav class="mobile-bar" aria-label="Швидкий зв’язок" data-rec="U-R003">
+  <a href={contacts.viber}><Icon name="viber" />Viber</a>
+  <a href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" />Telegram</a>
+  <a href={contacts.owner.tel}><Icon name="phone" />Подзвонити</a>
+</nav>

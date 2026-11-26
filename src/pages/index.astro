@@ -1,0 +1,47 @@
+---
+// Homepage of the Ekloft demo: design/concept.md (sections in veon-concept order), ux/demo-home.md.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import MobileBar from "../components/MobileBar.astro";
+import Footer from "../components/Footer.astro";
+import Hero from "../components/sections/Hero.astro";
+import Catalog from "../components/sections/Catalog.astro";
+import CustomBlank from "../components/sections/CustomBlank.astro";
+import Production from "../components/sections/Production.astro";
+import Business from "../components/sections/Business.astro";
+import Delivery from "../components/sections/Delivery.astro";
+import Contacts from "../components/sections/Contacts.astro";
+import { contacts } from "../data/site";
+
+const title = "Лофт-меблі та металокаркаси під розмір у Дніпрі — Ekloft";
+const description = "Власний цех у Дніпрі з 2016 року: столи, опори, підстілля, дивани. Виготовлення 7–14 днів, сталь 3 мм, гарантія 12 міс., доставка по Україні.";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "FurnitureStore",
+  name: "Ekloft",
+  foundingDate: "2016",
+  telephone: [contacts.owner.full.replace(/\s/g, ""), contacts.sales.full.replace(/\s/g, "")],
+  email: contacts.email,
+  address: { "@type": "PostalAddress", streetAddress: "проспект Свободи, 93", addressLocality: "Дніпро", addressCountry: "UA" },
+  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "19:00" }],
+  areaServed: "UA",
+  priceRange: "від 903 ₴",
+};
+---
+<Base lang="uk" title={title} description={description} rec="SEO-R001,SEO-R005,U-R010">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Catalog />
+  <CustomBlank />
+  <Production />
+  <Business />
+  <Delivery />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <MobileBar />
+  </Fragment>
+</Base>
+
+<script src="../scripts/site.ts"></script>

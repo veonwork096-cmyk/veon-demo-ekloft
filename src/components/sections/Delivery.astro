@@ -1,0 +1,41 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+// B-F007, B-F008, B-F005
+---
+<Section id="delivery" class="delivery">
+  <div class="container">
+    <div class="section-head">
+      <h2>Доставка, оплата і гарантія 12 місяців</h2>
+    </div>
+    <div class="delivery__cols">
+      <section class="delivery__col" aria-labelledby="dl-ship" data-reveal>
+        <h3 id="dl-ship">Доставка</h3>
+        <ul role="list">
+          <li>Нова Пошта по Україні: 1–3 дні після відправки, ТТН надішлемо в месенджер</li>
+          <li>Наш транспорт по Дніпру й області, із заносом</li>
+          <li>Самовивіз безкоштовно з просп. Свободи, 93</li>
+        </ul>
+      </section>
+      <section class="delivery__col" aria-labelledby="dl-pay" data-reveal style="--reveal-delay:60ms">
+        <h3 id="dl-pay">Оплата</h3>
+        <ul role="list">
+          <li>Картка Visa чи Mastercard, рахунок ФОП, готівка при самовивозі й доставці по Дніпру</li>
+          <li>Накладений платіж Новою Поштою до 5&nbsp;000&nbsp;₴</li>
+          <li>Передоплата 100&nbsp;%, для замовлень понад 10&nbsp;000&nbsp;₴ лише 50&nbsp;%; для бізнесу індивідуально</li>
+        </ul>
+      </section>
+      <section class="delivery__col" aria-labelledby="dl-warranty" data-reveal style="--reveal-delay:120ms">
+        <h3 id="dl-warranty">Гарантія</h3>
+        <ul role="list">
+          <li>12 місяців на зварні шви, покриття й геометрію</li>
+        </ul>
+        <p class="delivery__promise">Відхилення понад 2&nbsp;мм від заявленого розміру переробляємо за наш рахунок.</p>
+      </section>
+    </div>
+    <p class="delivery__more">
+      <FutureLink note="Розділ у розробці" class="future-pill">Гарантії</FutureLink>
+      <FutureLink note="Розділ у розробці" class="future-pill">Обмін і повернення</FutureLink>
+    </p>
+  </div>
+</Section>

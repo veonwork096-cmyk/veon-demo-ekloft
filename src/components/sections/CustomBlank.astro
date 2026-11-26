@@ -1,0 +1,92 @@
+---
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import { contacts } from "../../data/site";
+// «Бланк розміру» (signature): real fields, the message is assembled in the browser,
+// the buttons copy it to the clipboard and open the real Viber / Telegram chat. Nothing is sent to a server.
+const products = ["Опори для столу", "Підстілля", "Стіл", "Диван", "Барні стільці", "Піч-буржуйка", "Мангал", "Інший виріб"];
+const profiles = ["40×20", "50×25", "60×30", "80×40", "Порадьте"];
+const dims = [
+  { id: "w", label: "Ширина", hint: "напр. 1200" },
+  { id: "d", label: "Глибина", hint: "напр. 700" },
+  { id: "h", label: "Висота", hint: "напр. 720" },
+];
+const initial = "Вітаю! Хочу прорахувати виріб під розмір.\nВиріб: Опори для столу\nРозміри (Ш × Г × В): уточню в чаті\nКількість: 1";
+---
+<Section id="custom" rec="U-R008,U-R002" class="blank">
+  <div class="container blank__grid">
+    <div class="blank__intro">
+      <h2>Надішліть розмір, порахуємо ціну</h2>
+      <p class="lead">Заповніть бланк: текст повідомлення складеться сам, лишиться вставити його в чат.</p>
+      <dl class="blank__facts">
+        <div><dt>Допуск</dt><dd class="mono">±2 мм</dd></div>
+        <div><dt>Виготовлення</dt><dd class="mono">7–14 днів</dd></div>
+        <div><dt>Відповідь</dt><dd class="mono">до 1 год</dd></div>
+      </dl>
+      <p class="blank__honest">Ціни на сайті орієнтовні. Точну назвемо після розмірів.</p>
+    </div>
+
+    <div class="blank__sheet" role="group" aria-labelledby="blank-title" data-blank>
+      <p class="blank__sheet-title" id="blank-title">Бланк розміру</p>
+
+      <div class="field">
+        <label for="blank-product">Виріб</label>
+        <select id="blank-product" name="product" data-key="product">
+          {products.map((p) => <option value={p}>{p}</option>)}
+        </select>
+      </div>
+
+      <fieldset class="blank__dims">
+        <legend>Розміри, мм</legend>
+        {dims.map((d) => (
+          <div class="field field--unit">
+            <label for={`blank-${d.id}`}>{d.label}</label>
+            <input id={`blank-${d.id}`} name={d.id} data-key={d.id} type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]*" maxlength="5" placeholder={d.hint} aria-describedby={`blank-${d.id}-err`} />
+            <span class="field__unit mono" aria-hidden="true">мм</span>
+            <p class="field__error" id={`blank-${d.id}-err`}></p>
+          </div>
+        ))}
+      </fieldset>
+
+      <fieldset class="chips">
+        <legend>Профіль труби, мм</legend>
+        <div class="chips__row">
+          {profiles.map((p, i) => (
+            <Fragment>
+              <input type="radio" name="profile" id={`blank-pr-${i}`} value={p} data-key="profile" />
+              <label for={`blank-pr-${i}`} class:list={["chip", p.includes("×") && "mono"]}>{p}</label>
+            </Fragment>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="blank__row">
+        <div class="field">
+          <label for="blank-ral">Колір RAL</label>
+          <input id="blank-ral" name="ral" data-key="ral" type="text" autocomplete="off" maxlength="24" placeholder="напр. 9005, чорний" />
+        </div>
+        <div class="field field--qty">
+          <label for="blank-qty">Кількість, шт.</label>
+          <input id="blank-qty" name="qty" data-key="qty" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" value="1" autocomplete="off" aria-describedby="blank-qty-err" />
+          <p class="field__error" id="blank-qty-err"></p>
+        </div>
+      </div>
+
+      <div class="blank__preview">
+        <p class="blank__preview-label" id="blank-preview-label">Ваше повідомлення</p>
+        <p class="blank__preview-note" data-preview-note>Впишіть ширину, глибину й висоту, і вони з’являться в тексті.</p>
+        <pre class="blank__message mono" id="blank-message" aria-labelledby="blank-preview-label" tabindex="0" data-message>{initial}</pre>
+      </div>
+
+      <p class="blank__hint" id="blank-hint">Кнопка скопіює текст і відкриє чат: лишиться вставити повідомлення. Якщо поля розмірів порожні, у тексті буде «уточню в чаті».</p>
+      <div class="blank__actions">
+        <a class="btn" href={contacts.viber} data-copy-open aria-describedby="blank-hint"><Icon name="viber" />Відкрити Viber</a>
+        <a class="btn btn--line" href={contacts.telegram} target="_blank" rel="noopener" data-copy-open aria-describedby="blank-hint"><Icon name="telegram" />Відкрити Telegram</a>
+      </div>
+      <div class="blank__copy">
+        <button class="btn btn--quiet" type="button" data-copy hidden><Icon name="copy" class="i-copy" /><Icon name="check" class="i-check" /><span data-copy-label>Лише скопіювати</span></button>
+      </div>
+      <p class="blank__status" role="status" aria-live="polite" data-status></p>
+    </div>
+  </div>
+</Section>

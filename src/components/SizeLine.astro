@@ -1,0 +1,10 @@
+---
+// Розмірна лінія — the one graphic element of the concept: a 1px dimension line with end ticks.
+// It always carries a real value (concept.md §4). `draw` animates it once (scaleX from the left tick).
+interface Props { label: string; class?: string; draw?: "load" | "reveal"; tone?: "light" | "dark" | "field" | "well"; }
+const { label, class: cls, draw, tone = "light" } = Astro.props;
+---
+<div class:list={["size-line", `size-line--${tone}`, cls, draw && `size-line--draw-${draw}`]} data-reveal={draw === "reveal" ? "" : undefined}>
+  <span class="size-line__rule" aria-hidden="true"></span>
+  <span class="size-line__label">{label}</span>
+</div>

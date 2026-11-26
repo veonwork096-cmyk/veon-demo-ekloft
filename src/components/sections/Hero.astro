@@ -1,0 +1,44 @@
+---
+import Section from "../Section.astro";
+import Photo from "../Photo.astro";
+import SizeLine from "../SizeLine.astro";
+import Icon from "../Icon.astro";
+import { contacts } from "../../data/site";
+import wide from "../../assets/photos/hero-frame-wide.webp";
+import narrow from "../../assets/photos/workshop-frame.webp";
+---
+<Section id="hero" rec="U-R001,U-R002,U-R007,SEO-R005,G-R002,M-R002" class="hero">
+  <div class="container hero__grid">
+    <h1 class="hero__title">Лофт-меблі та металокаркаси під ваш розмір</h1>
+    <div class="hero__action">
+      <p class="hero__lead">Власний цех у Дніпрі: зваримо каркас за вашими розмірами за <span class="nowrap">7–14 днів</span> і доставимо по Україні.</p>
+      <div class="hero__buttons">
+        <a class="btn btn--lg" href={contacts.viber}><Icon name="viber" />Написати у Viber</a>
+        <a class="btn btn--lg btn--line" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" />Написати в Telegram</a>
+      </div>
+      <a class="text-link hero__catalog" href="#catalog">Каталог і ціни<Icon name="arrow-down" size={18} /></a>
+    </div>
+    <figure class="hero__figure" data-rec="SEO-R010">
+      <SizeLine label="ваш розмір, допуск ±2 мм" draw="load" class="hero__line" />
+      <Photo
+        src={wide}
+        mobile={narrow}
+        alt="Зварений каркас із профільної труби на столі в цеху Ekloft"
+        sizes="(min-width: 80rem) 1280px, (min-width: 60rem) calc(100vw - 80px), 100vw"
+        widths={[640, 1086]}
+        priority
+        class="hero__photo"
+      />
+    </figure>
+  </div>
+</Section>
+<div class="hero-facts" data-rec="U-R007">
+  <div class="container">
+    <ul class="hero__facts mono" role="list">
+      <li><span>з 2016</span> року в Дніпрі</li>
+      <li><span>3 мм</span> сталь каркаса</li>
+      <li><span>7–14</span> днів виготовлення</li>
+      <li><span>12 міс.</span> гарантії</li>
+    </ul>
+  </div>
+</div>

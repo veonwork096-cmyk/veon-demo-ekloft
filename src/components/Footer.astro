@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-ek.webp";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+const future = ["Каталог", "Для бізнесу", "Гарантії", "Обмін і повернення", "Відгуки", "Статті", "Вакансії", "Публічна оферта", "Політика конфіденційності"];
+---
+<footer class="site-footer" data-rec="SEO-R003">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href="#top" aria-label="Ekloft, на початок сторінки">
+        <Image src={logo} alt="Ekloft" width={48} height={48} loading="lazy" />
+      </a>
+      <p>Лофт-меблі й металокаркаси під ваш розмір. Власний цех у Дніпрі з 2016 року.</p>
+    </div>
+    <div class="site-footer__col">
+      <p class="site-footer__head">Зв’язок</p>
+      <ul role="list">
+        <li><a href={contacts.viber}><Icon name="viber" size={18} />Viber</a></li>
+        <li><a href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={18} />Telegram</a></li>
+        <li><a class="mono" href={contacts.owner.tel}>{contacts.owner.full}</a></li>
+        <li><a class="mono" href={contacts.sales.tel}>{contacts.sales.full}</a></li>
+        <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <p class="site-footer__head">Розділи сайту</p>
+      <ul role="list" class="site-footer__future">
+        {future.map((f) => <li><FutureLink note="Розділ у розробці">{f}</FutureLink></li>)}
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <p class="site-footer__head">Шоурум і цех</p>
+      <address>
+        {contacts.address.postal}<br />
+        {contacts.hours.map((h) => <Fragment><span class="mono">{h.days}</span> {h.time}<br /></Fragment>)}
+      </address>
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p>© Ekloft, Дніпро</p>
+  </div>
+</footer>

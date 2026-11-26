@@ -1,0 +1,47 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import Photo from "../Photo.astro";
+import SizeLine from "../SizeLine.astro";
+import { categories, price, positions } from "../../data/site";
+import tables from "../../assets/photos/cat-tables.webp";
+import sofas from "../../assets/photos/cat-sofas.webp";
+import barstools from "../../assets/photos/cat-barstools.webp";
+const photos = { tables, sofas, barstools } as const;
+const total = categories.reduce((s, c) => s + c.count, 0);
+---
+<Section id="catalog" rec="U-R004" class="catalog">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <h2>Що варимо в цеху</h2>
+      <p class="lead">{total} виробів у {categories.length} категоріях. Ціни «від»: точну назвемо після ваших розмірів.</p>
+    </div>
+    <ul class="catalog__grid" role="list">
+      {categories.map((c, i) => (
+        <li class:list={["tile-wrap", `span-${c.span}`]} data-reveal style={`--reveal-delay:${(i % 3) * 60}ms`}>
+          <FutureLink as="div" note="Розділ у розробці" class:list={["tile", c.photo ? "tile--photo" : "tile--type"]}>
+            {c.photo ? (
+              <Photo
+                src={photos[c.photo]}
+                alt={c.alt ?? ""}
+                sizes={c.span >= 6 ? "(min-width: 60rem) 640px, 100vw" : "(min-width: 60rem) 420px, 100vw"}
+                widths={[420, 640, 900]}
+                class="tile__photo"
+              />
+            ) : (
+              <div class="tile__measure">
+                <p class:list={["tile__figure mono", c.measure?.includes("×") && "tile__figure--set"]}>{c.measure?.includes("×") ? c.measure.split(" ").map((m) => <span>{m}</span>) : c.measure}</p>
+                <SizeLine label={c.measureLabel ?? ""} />
+              </div>
+            )}
+            <div class="tile__body">
+              <h3 class="tile__title">{c.title}</h3>
+              {c.note && <p class="tile__note">{c.note}</p>}
+              <p class="tile__meta"><span class="tile__count">{positions(c.count)}</span><span class="tile__price mono">від {price(c.from)}</span></p>
+            </div>
+          </FutureLink>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

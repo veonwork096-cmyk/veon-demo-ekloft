@@ -1,0 +1,14 @@
+{
+  "_comment": "Input for STUDIO/quality/scripts/contrast_check.py — the colour pairs actually used on the Ekloft homepage (values = src/styles/tokens.css).",
+  "color": { "semantic": {
+    "bg": "#E9EAE6", "well": "#DADCD6", "text": "#1B1D1E", "text-2": "#2F3335", "muted": "#4A4E4F",
+    "accent": "#C9A227", "accent-ink": "#7A5C00", "dark": "#22272A", "dark-2": "#2C3236",
+    "on-dark": "#E9EAE6", "muted-on-dark": "#A9AFAD", "rule-dark": "#4E5559", "success": "#1F6B3A", "danger": "#A3261C"
+  } },
+  "contrast-pairs": [
+    ["text", "bg"], ["muted", "bg"], ["text", "well"], ["muted", "well"], ["accent-ink", "bg"],
+    ["bg", "text"], ["bg", "text-2"], ["text", "accent"], ["on-dark", "dark"], ["muted-on-dark", "dark"],
+    ["accent", "dark", "large"], ["dark", "on-dark"], ["muted-on-dark", "dark-2"], ["success", "bg"], ["danger", "bg"], ["danger", "well"],
+    ["text", "bg", "large"], ["muted", "bg", "large"]
+  ]
+}

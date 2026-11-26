@@ -1,0 +1,59 @@
+---
+import Section from "../Section.astro";
+import Photo from "../Photo.astro";
+import SizeLine from "../SizeLine.astro";
+import { contacts } from "../../data/site";
+import saw from "../../assets/photos/workshop-saw.webp";
+import facade from "../../assets/photos/showroom-facade.webp";
+import stone from "../../assets/photos/materials-stone.webp";
+// B-F001, B-F003, B-F005; process from the client's «Про нас» page.
+const steps = [
+  { t: "Заявка", d: "Розміри й побажання в месенджер" },
+  { t: "Погодження", d: "Профіль, колір RAL, точна ціна" },
+  { t: "Виготовлення", d: "Різка, зварювання, фарбування, фото в процесі" },
+  { t: "Доставка", d: "Нова Пошта, наш транспорт або самовивіз" },
+];
+const people = [contacts.owner, contacts.sales];
+---
+<Section id="production" rec="U-R006" class="production band band--dark">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <h2>Власний цех на просп. Свободи, 93</h2>
+      <p class="lead">Повний цикл в одних руках: проєктування, виробництво, доставка, монтаж. Порошкове фарбування у 15+ кольорів RAL.</p>
+    </div>
+
+    <div class="production__photos">
+      <figure class="production__main" data-reveal>
+        <Photo src={saw} alt="Торцювальна пила перед стелажем із профільною трубою в цеху Ekloft" sizes="(min-width: 60rem) 760px, 100vw" widths={[640, 1086]} />
+        <figcaption>Різка профільної труби в майстерні</figcaption>
+      </figure>
+      <figure class="production__side" data-reveal style="--reveal-delay:60ms">
+        <Photo src={facade} alt="Фасад шоуруму Ekloft на проспекті Свободи, 93 у Дніпрі" sizes="(min-width: 60rem) 400px, 50vw" widths={[400, 800]} />
+        <figcaption>Шоурум і самовивіз</figcaption>
+      </figure>
+      <figure class="production__side production__side--small" data-reveal style="--reveal-delay:120ms">
+        <Photo src={stone} alt="Зразки кварцу й кераміки для стільниць у шоурумі" sizes="(min-width: 60rem) 300px, 50vw" widths={[300, 600]} />
+        <figcaption>Матеріали стільниць</figcaption>
+      </figure>
+    </div>
+
+    <div class="production__process">
+      <SizeLine label="від заявки до готового виробу 7–14 днів" draw="reveal" tone="dark" />
+      <ol class="steps" role="list">
+        {steps.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+    </div>
+
+    <div class="people">
+      <p class="people__intro">Розмір і ціну погоджуєте з людьми, які ведуть замовлення</p>
+      <ul class="people__list" role="list">
+        {people.map((p) => (
+          <li>
+            <p class="people__name">{p.name}, {p.role}</p>
+            <a class="people__phone mono" href={p.tel}>{p.full}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>

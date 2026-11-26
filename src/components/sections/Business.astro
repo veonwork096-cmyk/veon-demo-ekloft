@@ -1,0 +1,33 @@
+---
+import Section from "../Section.astro";
+import SizeLine from "../SizeLine.astro";
+import Icon from "../Icon.astro";
+import { contacts } from "../../data/site";
+// B-F009. No client logos or cases: there are none (B-I009).
+const terms = [
+  { t: "Партії", d: "від 10 до 500+ одиниць" },
+  { t: "Документи", d: "рахунок, акт, гарантійний талон" },
+  { t: "Брендування", d: "ваш логотип, кольори, ексклюзивні моделі" },
+  { t: "Менеджер", d: "персональний, від розмірів до доставки" },
+];
+---
+<Section id="business" rec="U-R005" class="business band band--well">
+  <div class="container business__grid">
+    <div class="business__offer">
+      <h2>Для ресторанів, кафе й офісів</h2>
+      <p class="business__figure mono"><span aria-hidden="true">−10–25%</span><span class="visually-hidden">знижка від 10 до 25 відсотків</span></p>
+      <SizeLine label="від 5 одиниць у замовленні" tone="well" />
+      <p class="business__who">Також для готелів, коворкінгів, барбершопів, магазинів, девелоперів і дизайнерів.</p>
+    </div>
+    <div class="business__terms">
+      <dl class="rows">
+        {terms.map((x) => <div class="rows__row"><dt>{x.t}</dt><dd>{x.d}</dd></div>)}
+      </dl>
+      <div class="business__actions">
+        <a class="btn btn--lg" href={contacts.sales.tel}><Icon name="phone" />Подзвонити Антону</a>
+        <a class="btn btn--lg btn--line" href={contacts.viber}><Icon name="viber" />Viber</a>
+        <a class="btn btn--lg btn--line" href={contacts.telegram} target="_blank" rel="noopener"><Icon name="telegram" />Telegram</a>
+      </div>
+    </div>
+  </div>
+</Section>
